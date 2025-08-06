@@ -15,7 +15,10 @@ const calc = (x: number, y: number) => {
   const t = Math.abs(xPos) / maxX
   const scaleX = 1 - 0.3 * t // 1 at center, 0.7 at edges
   const scale = 1 - 0.1 * t // 1 at center, 0.9 at edges
-  return [xPos, yTrans, rotY, scaleX, scale]
+  // Leaves parallax: move opposite to xPos and yPos, max 20px x, 10px y
+  const leavesX = (-xPos / maxX) * 20
+  const leavesY = -yNorm * 10
+  return [xPos, yTrans, rotY, scaleX, scale, leavesX, leavesY]
 }
 
 const trans3d = (
@@ -29,19 +32,30 @@ const trans3d = (
     x / 30
   }px,${yTrans}px,0) rotateY(${rotY}deg) scaleX(${scaleX}) scale(${scale})`
 
+const leavesTrans = (leavesX: number, leavesY: number) =>
+  `translate(${leavesX}px, ${leavesY}px)`
+
 export default function Component() {
-  const [props, api] = useSpring(() => ({ xyrs: [0, 0, 0, 1, 1] }))
+  const [props, api] = useSpring(() => ({ xyrsleaves: [0, 0, 0, 1, 1, 0, 0] }))
 
   return (
     <div
       className='main'
-      onMouseMove={({ clientX: x, clientY: y }) => api({ xyrs: calc(x, y) })}
-      onMouseLeave={() => api({ xyrs: [0, 0, 0, 1, 1] })}
+      onMouseMove={({ clientX: x, clientY: y }) =>
+        api({ xyrsleaves: calc(x, y) })
+      }
+      onMouseLeave={() => api({ xyrsleaves: [0, 0, 0, 1, 1, 0, 0] })}
       style={{ perspective: '600px' }}
     >
       <animated.div
+        className='leaves'
+        style={{
+          transform: to(props.xyrsleaves, (...v) => leavesTrans(v[5], v[6])),
+        }}
+      />
+      <animated.div
         className='bear'
-        style={{ transform: to(props.xyrs, trans3d) }}
+        style={{ transform: to(props.xyrsleaves, trans3d) }}
       />
     </div>
   )

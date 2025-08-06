@@ -23,4 +23,12 @@
     background-size: 1200px !important;
     background-image: url('/bear.png');
   }
+
+  .leaves {
+    left: -2.5%;
+    top: -2.5%;
+    width: 105% !important;
+    height: 105% !important;
+    background-image: url('/leaves.png');
+  }
 }
