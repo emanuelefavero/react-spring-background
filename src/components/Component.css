@@ -1,9 +1,7 @@
 @layer components {
   .main {
     width: 100%;
-    height: 100%;
-    background: #1b1f21;
-    color: white;
+    height: 100vh;
     overflow: hidden;
   }
 
@@ -24,9 +22,5 @@
     left: -10%;
     background-size: 1200px !important;
     background-image: url('/bear.png');
-
-    @media only screen and (max-width: 1000px) {
-      left: -20%;
-    }
   }
 }
