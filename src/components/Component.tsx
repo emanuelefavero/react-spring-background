@@ -8,10 +8,11 @@ const calc = (x: number, y: number) => {
   const yNorm = (y - window.innerHeight / 2) / (window.innerHeight / 2) // -1 (top) to 1 (bottom)
   // For y translation: invert so top moves bear down, bottom moves bear up
   const yTrans = -yNorm * 20 // reduced from 40px to 20px for subtler effect
-  // Only x axis affects rotation and scale
+  // Only x axis affects rotation
   const rotY = Math.abs(xPos / (window.innerWidth / 2)) * 20
+  // Compensate for foreshortening: scale down at edges
   const maxX = window.innerWidth / 2
-  const scale = 1.05 + (Math.abs(xPos) / maxX) * 0.1
+  const scale = 1 - 0.1 * (Math.abs(xPos) / maxX) // 1 at center, 0.9 at edges
   return [xPos, yTrans, rotY, scale]
 }
 
