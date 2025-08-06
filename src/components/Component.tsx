@@ -34,8 +34,25 @@ const trans3d = (
     x / 30
   }px,${yTrans}px,0) rotateY(${rotY}deg) scaleX(${scaleX}) scale(${scale})`
 
-const leavesTrans = (leavesX: number, leavesY: number, leavesScale: number) =>
-  `translate(${leavesX}px, ${leavesY}px) scale(${leavesScale})`
+// Even more subtle 3D effect for leaves
+const leaves3d = (
+  x: number,
+  yTrans: number,
+  rotY: number,
+  leavesX: number,
+  leavesY: number,
+  leavesScale: number
+) => {
+  // Drastically reduce all values
+  const tx = x / 600 // even smaller movement
+  const ty = yTrans / 24 // even smaller movement
+  // Clamp rotation to max 0.7deg
+  let rY = rotY / 60 // even smaller rotation
+  rY = Math.max(-0.7, Math.min(0.7, rY))
+  return `perspective(600px) translate3d(${leavesX + tx}px, ${
+    leavesY + ty
+  }px, 0) rotateY(${rY}deg) scale(${leavesScale})`
+}
 
 export default function Component() {
   // Default: leaves enlarged (scale 1.3)
@@ -56,7 +73,7 @@ export default function Component() {
         className='leaves'
         style={{
           transform: to(props.xyrsleaves, (...v) =>
-            leavesTrans(v[5], v[6], v[7])
+            leaves3d(v[0], v[1], v[2], v[5], v[6], v[7])
           ),
         }}
       />
