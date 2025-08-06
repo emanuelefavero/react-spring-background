@@ -10,16 +10,16 @@ const calc = (x: number, y: number) => {
   const yTrans = -yNorm * 20 // reduced from 40px to 20px for subtler effect
   // Only x axis affects rotation
   const rotY = Math.abs(xPos / (window.innerWidth / 2)) * 20
-  // Compensate for foreshortening: scale down at edges
+  // Collapse horizontally as bear rotates away
   const maxX = window.innerWidth / 2
-  const scale = 1 - 0.1 * (Math.abs(xPos) / maxX) // 1 at center, 0.9 at edges
-  return [xPos, yTrans, rotY, scale]
+  const scaleX = 1 - 0.3 * (Math.abs(xPos) / maxX) // 1 at center, 0.7 at edges
+  return [xPos, yTrans, rotY, scaleX]
 }
 
-const trans3d = (x: number, yTrans: number, rotY: number, scale: number) =>
+const trans3d = (x: number, yTrans: number, rotY: number, scaleX: number) =>
   `perspective(600px) translate3d(${
     x / 30
-  }px,${yTrans}px,0) rotateY(${rotY}deg) scale(${scale})`
+  }px,${yTrans}px,0) rotateY(${rotY}deg) scaleX(${scaleX})`
 
 export default function Component() {
   const [props, api] = useSpring(() => ({ xyrs: [0, 0, 0, 1] }))
