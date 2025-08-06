@@ -64,9 +64,9 @@ export default function Component() {
     <div
       className='main'
       onMouseMove={({ clientX: x, clientY: y }) =>
-        api({ xyrsleaves: calc(x, y) })
+        api.start({ xyrsleaves: calc(x, y) })
       }
-      onMouseLeave={() => api({ xyrsleaves: [0, 0, 0, 1, 1, 0, 0, 1.3] })}
+      onMouseLeave={() => api.start({ xyrsleaves: [0, 0, 0, 1, 1, 0, 0, 1.3] })}
       style={{ perspective: '600px' }}
     >
       <animated.div
