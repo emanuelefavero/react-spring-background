@@ -57,29 +57,29 @@ const leaves3d = (
 export default function Component() {
   // Default: leaves enlarged (scale 1.3)
   const [props, api] = useSpring(() => ({
-    xyrsleaves: [0, 0, 0, 1, 1, 0, 0, 1.3],
+    values: [0, 0, 0, 1, 1, 0, 0, 1.3],
   }))
 
   return (
     <div
       className='main'
       onMouseMove={({ clientX: x, clientY: y }) =>
-        api.start({ xyrsleaves: calc(x, y) })
+        api.start({ values: calc(x, y) })
       }
-      onMouseLeave={() => api.start({ xyrsleaves: [0, 0, 0, 1, 1, 0, 0, 1.3] })}
+      onMouseLeave={() => api.start({ values: [0, 0, 0, 1, 1, 0, 0, 1.3] })}
       style={{ perspective: '600px' }}
     >
       <animated.div
         className='leaves'
         style={{
-          transform: to(props.xyrsleaves, (...v) =>
+          transform: to(props.values, (...v) =>
             leaves3d(v[0], v[1], v[2], v[5], v[6], v[7])
           ),
         }}
       />
       <animated.div
         className='bear'
-        style={{ transform: to(props.xyrsleaves, trans3d) }}
+        style={{ transform: to(props.values, trans3d) }}
       />
     </div>
   )
