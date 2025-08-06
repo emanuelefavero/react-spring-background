@@ -1,0 +1,10 @@
+@layer components {
+  .bear {
+    top: 20%;
+    height: 80% !important;
+    min-height: 600px;
+    left: -10%;
+    background-size: 1200px !important;
+    background-image: url('/bear.png');
+  }
+}

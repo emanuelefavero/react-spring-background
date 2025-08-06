@@ -1,7 +1,7 @@
 'use client'
 
-import React from 'react'
+import './Component.css'
 
 export default function Component() {
-  return <div>Component</div>
+  return <div className='bear' />
 }
